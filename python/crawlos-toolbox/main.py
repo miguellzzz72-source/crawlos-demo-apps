@@ -45,7 +45,7 @@ def enqueue_batch() -> list[Any]:
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     global example_queue
     CRAWLOS.launch()
-    example_queue = CRAWLOS.register_queue("example-queue")
+    example_queue = await CRAWLOS.register_queue_async("example-queue")
     try:
         yield
     finally:
