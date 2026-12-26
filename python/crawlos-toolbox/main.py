@@ -11,6 +11,12 @@ from fastapi import FastAPI
 
 from crawlos import CRAWLOS, CRAWLOSConfig, SetWorkflowID
 
+crawlos_config: CRAWLOSConfig = {
+    "name": "crawlos_toolbox",
+    "system_database_url": os.environ.get("CRAWLOS_SYSTEM_DATABASE_URL"),
+}
+CRAWLOS(config=crawlos_config)
+
 example_queue = CRAWLOS.register_queue("example-queue")
 
 
@@ -43,12 +49,6 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     finally:
         CRAWLOS.destroy()
 
-
-crawlos_config: CRAWLOSConfig = {
-    "name": "crawlos_toolbox",
-    "system_database_url": os.environ.get("CRAWLOS_SYSTEM_DATABASE_URL"),
-}
-CRAWLOS(config=crawlos_config)
 
 app = FastAPI(lifespan=lifespan)
 
