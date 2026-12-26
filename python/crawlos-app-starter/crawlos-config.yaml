@@ -1,0 +1,6 @@
+name: crawlos_app_starter
+language: python
+runtimeConfig:
+  start:
+    - "python3 main.py"
+system_database_url: ${CRAWLOS_SYSTEM_DATABASE_URL}
