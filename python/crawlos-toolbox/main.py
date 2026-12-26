@@ -17,7 +17,7 @@ crawlos_config: CRAWLOSConfig = {
 }
 CRAWLOS(config=crawlos_config)
 
-example_queue = CRAWLOS.register_queue("example-queue")
+example_queue: Any = None
 
 
 @CRAWLOS.step()
@@ -43,7 +43,9 @@ def enqueue_batch() -> list[Any]:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    global example_queue
     CRAWLOS.launch()
+    example_queue = CRAWLOS.register_queue("example-queue")
     try:
         yield
     finally:
